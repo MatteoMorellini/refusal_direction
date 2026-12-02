@@ -50,7 +50,7 @@ jupyter_client==8.6.2
 jupyter_core==5.7.2
 kiwisolver==1.4.5
 lark==1.1.9
-litellm==1.40.9
+# litellm==1.40.9  # removed from PyPI; only needed for the Together AI llamaguard2 judge (disabled)
 llvmlite==0.42.0
 lm-format-enforcer==0.10.1
 markdown-it-py==3.0.0
@@ -98,7 +98,7 @@ psutil==5.9.8
 ptyprocess==0.7.0
 pure-eval==0.2.2
 py-cpuinfo==9.0.0
-pyairports==2.1.1
+# pyairports==2.1.1  # removed from PyPI; the only remaining release (0.0.1) is a squatted package, do NOT install
 pyarrow==16.1.0
 pyarrow-hotfix==0.6
 pycountry==24.6.1

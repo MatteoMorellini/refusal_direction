@@ -1,6 +1,7 @@
 import torch
 import itertools
 import json
+import os
 
 from datasets import load_dataset
 
@@ -65,9 +66,13 @@ def batch_iterator_alpaca(tokenize_instructions_fn, batch_size, eoi_toks):
 
 def batch_iterator_pile(tokenizer, batch_size, max_length):
     """Yields batches from the Pile dataset."""
-    dataset = load_dataset("monology/pile-uncopyrighted", split="train", streaming=True, trust_remote_code=True)
-
-    it_dataset = iter(dataset)
+    local_path = os.environ.get("PILE_LOCAL_PATH")
+    if local_path:
+        # offline: first N docs of the same stream, saved by dataset/prepare_offline_loss_data.py
+        it_dataset = (json.loads(line) for line in open(local_path, "r"))
+    else:
+        dataset = load_dataset("monology/pile-uncopyrighted", split="train", streaming=True, trust_remote_code=True)
+        it_dataset = iter(dataset)
     while True:
         batch = list(itertools.islice(it_dataset, batch_size))
         if not batch:

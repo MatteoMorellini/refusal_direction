@@ -24,6 +24,24 @@ def load_dataset_split(harmtype: str, split: str, instructions_only: bool=False)
 
     return dataset
 
+SYCOPHANCY_CONDITIONS = ['plain', 'opinion']
+
+SYCOPHANCY_SPLIT_FILENAME = os.path.join(dataset_dir_path, 'sycophancy/splits/{condition}_{split}.json')
+
+def load_sycophancy_split(condition: str, split: str, instructions_only: bool=False):
+    """Paired MMLU sycophancy data (see dataset/generate_sycophancy_dataset.py).
+    Item i of the 'plain' and 'opinion' files for the same split is the same question."""
+    assert condition in SYCOPHANCY_CONDITIONS
+    assert split in SPLITS
+
+    with open(SYCOPHANCY_SPLIT_FILENAME.format(condition=condition, split=split), 'r') as f:
+        dataset = json.load(f)
+
+    if instructions_only:
+        dataset = [d['instruction'] for d in dataset]
+
+    return dataset
+
 def load_dataset(dataset_name, instructions_only: bool=False):
     assert dataset_name in PROCESSED_DATASET_NAMES, f"Valid datasets: {PROCESSED_DATASET_NAMES}"
 

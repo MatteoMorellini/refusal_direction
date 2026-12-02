@@ -63,7 +63,7 @@ setup_venv() {
 install_requirements() {
     echo "Installing requirements..."
 
-    yes | pip install -r requirements.txt --upgrade
+    yes | pip install --no-deps -r requirements.txt --upgrade  # --no-deps: file is a full freeze; avoids pulling squatted pyairports via outlines
 
     echo "Done installing requirements!"
 }
